@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ========== DESIGN TOKENS (Tailwind v4 @theme) ========== */
+@theme inline {
+  --color-bg: #080A0F;
+  --color-surface: #0E1117;
+  --color-border: #1C2030;
+  --color-accent: #4FFFA4;
+  --color-accent2: #7B61FF;
+  --color-text: #E8EAF0;
+  --color-muted: #5C637A;
+
+  --font-display: var(--font-syne);
+  --font-body: var(--font-dm-sans);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Animations */
+  --animate-gradient-x: gradient-x 12s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+  --animate-ticker: ticker 25s linear infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(79, 255, 164, 0.125); }
+  50% { box-shadow: 0 0 60px rgba(79, 255, 164, 0.375); }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0); }
+  70% { transform: translate(0, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+/* ========== BASE STYLES ========== */
+* {
+  cursor: none;
+}
+
+@media (hover: none) {
+  * {
+    cursor: auto;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background-color: rgba(79, 255, 164, 0.2);
+  color: var(--color-accent);
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* ========== NOISE OVERLAY ========== */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.03;
+}
+
+/* ========== GLASS CARD ========== */
+.glass-card {
+  background: rgba(14, 17, 23, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(28, 32, 48, 0.6);
+  border-radius: 1rem;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 4px 24px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(79, 255, 164, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(79, 255, 164, 0.05);
+}
+
+/* ========== TECH PILL BADGE ========== */
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid rgba(28, 32, 48, 0.8);
+  background: rgba(14, 17, 23, 0.5);
+  border-radius: 9999px;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.tech-pill:hover {
+  border-color: rgba(79, 255, 164, 0.25);
+  color: var(--color-accent);
+  background: rgba(79, 255, 164, 0.04);
+}
+
+/* ========== SECTION SPACING ========== */
+.section-padding {
+  padding: 5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 7rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding: 9rem 4rem;
+  }
+}
+
+/* ========== GRADIENT TEXT ========== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent), #00E5FF, var(--color-accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradient-x 6s ease infinite;
+}
+
+/* ========== FORM STYLES ========== */
+.form-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: rgba(14, 17, 23, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  color: var(--color-text);
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.9375rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(79, 255, 164, 0.08);
+}
+
+.form-input::placeholder {
+  color: var(--color-muted);
+}
+
+/* Select styling */
+.form-input option {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* ========== HIDE SCROLLBAR (Horizontal scroll) ========== */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========== RESPONSIVE CURSOR DISABLE ========== */
+@media (pointer: coarse) {
+  * {
+    cursor: auto !important;
+  }
+}
